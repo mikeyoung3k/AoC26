@@ -1,0 +1,3 @@
+[toolchain]
+# This gives us alloc error handler
+channel = "nightly"

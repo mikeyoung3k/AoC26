@@ -1,0 +1,5 @@
+ITM will generate itm.txt
+
+Monitor by running itmdump -F -f itm.txt
+Run openocd
+Then run with `cargo run`
