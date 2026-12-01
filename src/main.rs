@@ -9,7 +9,7 @@ extern crate alloc;
 use alloc::vec::Vec;
 
 
-const BUF_SIZE: usize = 8;
+const BUF_SIZE: usize = 1024;
 
 use panic_halt as _;
 
@@ -49,7 +49,12 @@ fn main() -> ! {
 
     iprintln!(stim, "Hello, world!");
 
-    day1::run(&mut stim,r"C:\Users\Mike_\Documents\Rust\aoc26\sample_data\day1.txt");
+    let (t1,t2) = day1::run(&mut stim,r"C:\Users\Mike_\Documents\Rust\aoc26\sample_data\day1.txt");
+    if t1 != 186276 && t2 != 193050 {
+        panic!("Test failed, T1: {t1}, T2: {t2}");
+    }
+    let (r1,r2) = day1::run(&mut stim,r"C:\Users\Mike_\Documents\Rust\aoc26\data\day1.txt");
+    iprintln!(stim, "Day 1 pt1: {}, Day 1 pt2: {}",r1,r2);
     // day2::run(&mut stim);
     // day3::run(&mut stim);
     // day4::run(&mut stim);
@@ -72,7 +77,7 @@ fn read_from_system(path: &str,capacity:usize) -> Vec<Line> {
         while read < BUF_SIZE {
             let buf: [u8;BUF_SIZE] = [0;BUF_SIZE];
             read = syscall!(READ, fh, buf.as_ptr(), BUF_SIZE);
-            hprintln!("Read: {}, Buffer: {:?}",read,core::str::from_utf8(&buf).unwrap());
+            // hprintln!("Read: {}, Buffer: {:?}",read,core::str::from_utf8(&buf).unwrap());
             for b in buf.iter() {
                 match b {
                     b'\n' => {
@@ -100,6 +105,6 @@ fn read_from_system(path: &str,capacity:usize) -> Vec<Line> {
         }
         syscall!(CLOSE,fh);
     }
-
+    hprintln!("Finished read");
     res
 }
