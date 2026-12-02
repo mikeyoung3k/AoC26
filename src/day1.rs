@@ -5,9 +5,9 @@ use cortex_m::{iprintln,peripheral::itm::Stim};
 extern crate alloc;
 use alloc::{vec::Vec,collections::BTreeMap};
 
-use super::{Line,BUF_SIZE};
+use super::{BUF_SIZE};
 
-
+type Line = Vec<u8>;
 
 pub fn run(stim: &mut Stim,path: &str) -> (usize,usize) {
     // iprintln!(stim, "starting day 1");
