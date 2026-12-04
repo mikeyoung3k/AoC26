@@ -27,6 +27,7 @@ const HEAP_SIZE: usize = 1024*40; // in bytes
 mod day1;
 mod day2;
 mod day3;
+mod day4;
 
 #[alloc_error_handler]
 fn alloc_error(_layout: Layout) -> ! {
@@ -50,6 +51,7 @@ fn main() -> ! {
     // if t1 != 186276 && t2 != 193050 {
     //     panic!("Test failed, T1: {t1}, T2: {t2}");
     // }
+    // hprintln!("Tests passed for day 1");
     // let (r1,r2) = day1::run(&mut stim,r"C:\Users\Mike_\Documents\Rust\aoc26\data\day1.txt");
     // iprintln!(stim, "Day 1 pt1: {}, Day 1 pt2: {}",r1,r2);
 
@@ -61,19 +63,33 @@ fn main() -> ! {
     //     hprintln!("Test failed: T1 {t1} T2 {t2}");
     //     panic!("Test failed, T1: {t1}, T2: {t2}");
     // }
+    // hprintln!("Tests passed for day 2");
     // let (r1,r2) = day2::run(&mut stim,r"C:\Users\Mike_\Documents\Rust\aoc26\data\day2.txt");
     // iprintln!(stim, "Day 2 pt1: {}, Day 1 pt2: {}",r1,r2);
 
-    let (t1,t2) = day3::run(&mut stim,r"C:\Users\Mike_\Documents\Rust\aoc26\sample_data\day3.txt");
+    // let (t1,t2) = day3::run(&mut stim,r"C:\Users\Mike_\Documents\Rust\aoc26\sample_data\day3.txt");
+    // iprintln!(stim, "Test results: t1 {}, t2 {}",t1,t2);
+    // // Day 3 has different test data in pt 2 and I'm not set up to handle that properly. So I'll just ignore it unless it's an issue later on
+    // // if t1 != 5 || t2 != 0 {
+    // if t2 != 196 {
+    //     hprintln!("Test failed: T1 {t1} T2 {t2}");
+    //     panic!("Test failed, T1: {t1}, T2: {t2}");
+    // }
+    // hprintln!("Tests passed for day 3");
+    // let (r1,r2) = day3::run(&mut stim,r"C:\Users\Mike_\Documents\Rust\aoc26\data\day3.txt");
+    // iprintln!(stim, "Day 3 pt1: {}, Day 3 pt2: {}",r1,r2);
+
+    let (t1,t2) = day4::run(&mut stim,r"C:\Users\Mike_\Documents\Rust\aoc26\sample_data\day4.txt");
     iprintln!(stim, "Test results: t1 {}, t2 {}",t1,t2);
     // Day 3 has different test data in pt 2 and I'm not set up to handle that properly. So I'll just ignore it unless it's an issue later on
-    // if t1 != 5 || t2 != 0 {
-    if t2 != 196 {
+    // if t1 != 16 || t2 != 16 {
+    if t2 != 16 {
         hprintln!("Test failed: T1 {t1} T2 {t2}");
         panic!("Test failed, T1: {t1}, T2: {t2}");
     }
-    let (r1,r2) = day3::run(&mut stim,r"C:\Users\Mike_\Documents\Rust\aoc26\data\day3.txt");
-    iprintln!(stim, "Day 3 pt1: {}, Day 3 pt2: {}",r1,r2);
+    hprintln!("Tests passed for day 4");
+    let (r1,r2) = day4::run(&mut stim,r"C:\Users\Mike_\Documents\Rust\aoc26\data\day4.txt");
+    iprintln!(stim, "Day 4 pt1: {}, Day 4 pt2: {}",r1,r2);
 
     loop {}
 }
