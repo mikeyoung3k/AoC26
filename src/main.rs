@@ -8,12 +8,12 @@ extern crate alloc;
 
 const BUF_SIZE: usize = 1024;
 
-use panic_halt as _;
+use panic_itm as _;
 
-use cortex_m_rt::entry;
+use cortex_m_rt::{entry,exception, ExceptionFrame};
 use cortex_m::{asm,iprintln, Peripherals};
 
-use cortex_m_semihosting::{hprintln};
+use cortex_m_semihosting::{hprintln,hio};
 use core::alloc::Layout;
 use alloc_cortex_m::CortexMHeap;
 
@@ -28,10 +28,23 @@ mod day1;
 mod day2;
 mod day3;
 mod day4;
+mod day5;
 
 #[alloc_error_handler]
 fn alloc_error(_layout: Layout) -> ! {
+    hprintln!("Alloc error");
+    hprintln!("Layout: {:?}",_layout);
     asm::bkpt();
+
+    loop {}
+}
+
+#[exception]
+unsafe fn HardFault(ef: &ExceptionFrame) -> ! {
+    if let Ok(mut hstdout) = hio::hstdout() {
+        hprintln!("{:#?}",ef);
+        // writeln!(hstdout, "{:#?}", ef).ok();
+    }
 
     loop {}
 }
@@ -79,17 +92,28 @@ fn main() -> ! {
     // let (r1,r2) = day3::run(&mut stim,r"C:\Users\Mike_\Documents\Rust\aoc26\data\day3.txt");
     // iprintln!(stim, "Day 3 pt1: {}, Day 3 pt2: {}",r1,r2);
 
-    let (t1,t2) = day4::run(&mut stim,r"C:\Users\Mike_\Documents\Rust\aoc26\sample_data\day4.txt");
-    iprintln!(stim, "Test results: t1 {}, t2 {}",t1,t2);
-    // Day 3 has different test data in pt 2 and I'm not set up to handle that properly. So I'll just ignore it unless it's an issue later on
-    // if t1 != 16 || t2 != 16 {
-    if t2 != 16 {
-        hprintln!("Test failed: T1 {t1} T2 {t2}");
-        panic!("Test failed, T1: {t1}, T2: {t2}");
-    }
-    hprintln!("Tests passed for day 4");
-    let (r1,r2) = day4::run(&mut stim,r"C:\Users\Mike_\Documents\Rust\aoc26\data\day4.txt");
-    iprintln!(stim, "Day 4 pt1: {}, Day 4 pt2: {}",r1,r2);
+    // let (t1,t2) = day4::run(&mut stim,r"C:\Users\Mike_\Documents\Rust\aoc26\sample_data\day4.txt");
+    // iprintln!(stim, "Test results: t1 {}, t2 {}",t1,t2);
+    // // Day 3 has different test data in pt 2 and I'm not set up to handle that properly. So I'll just ignore it unless it's an issue later on
+    // // if t1 != 16 || t2 != 16 {
+    // if t2 != 16 {
+    //     hprintln!("Test failed: T1 {t1} T2 {t2}");
+    //     panic!("Test failed, T1: {t1}, T2: {t2}");
+    // }
+    // hprintln!("Tests passed for day 4");
+    // let (r1,r2) = day4::run(&mut stim,r"C:\Users\Mike_\Documents\Rust\aoc26\data\day4.txt");
+    // iprintln!(stim, "Day 4 pt1: {}, Day 4 pt2: {}",r1,r2);
+
+    // let (t1,t2) = day5::run(&mut stim,r"C:\Users\Mike_\Documents\Rust\aoc26\sample_data\day5.txt");
+    // iprintln!(stim, "Test results: t1 {}, t2 {}",t1,t2);
+    // if t1 != 4268 || t2 != 35332647 {
+    // // if t2 != 16 {
+    //     hprintln!("Test failed: T1 {t1} T2 {t2}");
+        // panic!("Test failed, T1: {t1}, T2: {t2}");
+    // }
+    // hprintln!("Tests passed for day 5");
+    let (r1,r2) = day5::run(&mut stim,r"C:\Users\Mike_\Documents\Rust\aoc26\data\day5.txt");
+    iprintln!(stim, "Day 5 pt1: {}, Day 5 pt2: {}",r1,r2);
 
     loop {}
 }
